@@ -7,7 +7,7 @@ import type { Product } from '@/lib/sync'
 import styles from './ProductDetail.module.css'
 import Reveal from '@/components/Reveal'
 import { NAV_CATEGORY_MAP, categoryHref } from '@/lib/categories.mjs'
-import { docUrl, docType, hasDoc } from '@/lib/docs.mjs'
+import { docUrl, docType, hasDoc, isDoC } from '@/lib/docs.mjs'
 
 interface Props {
   product: Product
@@ -34,7 +34,7 @@ export default function ProductDetail({ product, related = [] }: Props) {
   // Dokumentacija sa adresama (prazno ako adresa servera za dokumenta nije podešena)
   const docs = (product.docs ?? [])
     .map((d) => ({ ...d, url: docUrl(d.file) as string, type: docType(d.file) as string }))
-    .filter((d) => d.url && hasDoc(d.file))
+    .filter((d) => d.url && hasDoc(d.file) && !isDoC(d.title, d.file))
 
   // Uvećana slika: Esc zatvara, stranica ispod se ne skroluje
   useEffect(() => {
